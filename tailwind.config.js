@@ -3,57 +3,46 @@ export default {
   content: ["./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // Studio theme: a marigold photo backdrop, charcoal suit, warm cream light
       colors: {
-        primary: "#252926",
-        secondary: "#A7B1A9",
-        tertiary: "#333834",
-        "black-100": "#333834",
-        "black-200": "#252926",
-        "white-100": "#D6E0D9",
-        accent: "#B5D6B8",
-        "accent-light": "#C8E2ED",
-        "accent-dark": "#8FB89A",
-        warm: "#C0AE96",
-        "glass-bg": "rgba(37, 41, 38, 0.6)",
-        "glass-border": "rgba(181, 214, 184, 0.15)",
+        primary: "#24272B", // charcoal: page background, text on marigold
+        tertiary: "#30343A", // raised surfaces on charcoal
+        accent: "#F4B03A", // marigold
+        "accent-light": "#FFCB62",
+        "white-100": "#FFE9BF", // cream: headings and strong text on charcoal
+        secondary: "#C9C2B4", // body text on charcoal
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ['"Bricolage Grotesque"', "sans-serif"],
+      },
+      fontSize: {
+        name: ["var(--name)", { lineHeight: "0.82" }],
+        "name-wide": ["min(18.5vw, 44svh)", { lineHeight: "0.95" }],
+        section: ["clamp(3.25rem, 9vw, 7.5rem)", { lineHeight: "0.9" }],
+        statement: ["clamp(2.5rem, 5.4vw, 5rem)", { lineHeight: "0.98" }],
+        project: ["clamp(2.25rem, 4.5vw, 3.75rem)", { lineHeight: "0.95" }],
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #1a1d1b",
-        glow: "0 0 20px rgba(181, 214, 184, 0.3)",
-        "glow-lg": "0 0 40px rgba(181, 214, 184, 0.4)",
-        "glow-sm": "0 0 10px rgba(181, 214, 184, 0.2)",
-        "glow-warm": "0 0 20px rgba(192, 174, 150, 0.3)",
+        card: "0 24px 60px -20px rgb(0 0 0 / 0.45)",
       },
       screens: {
         xs: "450px",
       },
       backgroundImage: {
-        "hero-pattern": "url('/src/assets/background-1.png')",
+        backdrop:
+          "radial-gradient(60% 70% at 50% 62%, theme(colors.accent-light), transparent 75%)",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.2, 0.8, 0.2, 1)",
       },
       animation: {
-        "glow-pulse": "glow-pulse 3s ease-in-out infinite",
-        float: "float 6s ease-in-out infinite",
-        "typing-cursor": "blink 1s step-end infinite",
+        "step-left": "step-left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "step-right": "step-right 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both",
       },
       keyframes: {
-        "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(181, 214, 184, 0.2)" },
-          "50%": { boxShadow: "0 0 40px rgba(181, 214, 184, 0.5)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
-        },
-      },
-      backdropBlur: {
-        xs: "2px",
+        // The two names step out from behind the character
+        "step-left": { from: { transform: "translateX(60%)" } },
+        "step-right": { from: { transform: "translateX(-60%)" } },
       },
     },
   },

@@ -1,4 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import {
+  Routes,
+  Route,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
 
 import {
   About,
@@ -6,49 +12,41 @@ import {
   Experience,
   Hero,
   Navbar,
-  StarsCanvas,
   Tech,
   Works,
   CV,
-  CustomCursor,
 } from "./components/index";
-import useIsMobile from "./hooks/useIsMobile";
+
+// A followed link opens its page at the top; back and forward keep their place.
+const useScrollReset = () => {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (type === "PUSH") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, type]);
+};
 
 const App = () => {
-  const isMobile = useIsMobile(768);
-
+  useScrollReset();
   return (
-    <div
-      className={`relative z-0 bg-primary selection:bg-accent/30 ${isMobile ? "" : "cursor-none"}`}
-    >
-      {!isMobile && <CustomCursor />}
-      {/* Global stars background */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <StarsCanvas />
-      </div>
-
-      <div className="relative z-10">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <div className="relative bg-hero-pattern bg-cover bg-center bg-no-repeat">
-                  <div className="absolute inset-0 bg-primary/70" />
-                  <Navbar />
-                  <Hero />
-                </div>
-                <About />
-                <Experience />
-                <Tech />
-                <Works />
-                <Contact />
-              </>
-            }
-          />
-          <Route path="/cv" element={<CV />} />
-        </Routes>
-      </div>
+    <div className="relative z-0 bg-primary print:bg-white">
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Navbar />
+              <Hero />
+              <About />
+              <Experience />
+              <Works />
+              <Tech />
+              <Contact />
+            </>
+          }
+        />
+        <Route path="/cv" element={<CV />} />
+      </Routes>
     </div>
   );
 };

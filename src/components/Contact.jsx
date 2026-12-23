@@ -1,160 +1,172 @@
-import React, { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { contact } from "../constants";
 
-const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+const {
+  VITE_APP_EMAILJS_SERVICE_ID: SERVICE_ID,
+  VITE_APP_EMAILJS_TEMPLATE_ID: TEMPLATE_ID,
+  VITE_APP_EMAILJS_PUBLIC_KEY: PUBLIC_KEY,
+} = import.meta.env;
 
-  const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useState(null);
+const EMPTY = { name: "", email: "", message: "" };
 
-  const showToast = (type, message) => {
-    setToast({ type, message });
-    setTimeout(() => setToast(null), 4000);
-  };
+const field =
+  "mt-2 block w-full rounded-2xl border-2 border-primary bg-white-100 px-4 py-3 text-lg font-medium text-primary";
+const textLink =
+  "font-bold underline decoration-2 underline-offset-4 hover:decoration-4";
 
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "Ziya Özgül",
-          from_email: form.email,
-          to_email: "ziya.d.ozgul@gmail.com",
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
-      )
-      .then(
-        () => {
-          setLoading(false);
-          showToast("success", "Thank you! I will get back to you soon.");
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-          showToast("error", "Something went wrong. Please try again.");
-        },
-      );
-  };
-
-  return (
-    <>
-      <div
-        className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-      >
-        <motion.div
-          variants={slideIn("left", "tween", 0.2, 1)}
-          className="flex-[0.75] glass p-8 rounded-2xl"
-        >
-          <p className={styles.sectionSubText}>Get in touch</p>
-          <h3 className={styles.sectionHeadText}>Contact.</h3>
-
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="mt-12 flex flex-col gap-8"
-          >
-            <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">Your Name</span>
-              <input
-                type="text"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                placeholder="What's your name?"
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary/50 text-white rounded-lg font-medium input-glow"
-              />
-            </label>
-            <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">Your Email</span>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder="What's your email?"
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary/50 text-white rounded-lg font-medium input-glow"
-              />
-            </label>
-            <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">Your Message</span>
-              <textarea
-                rows={7}
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder="What would you like to say?"
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary/50 text-white rounded-lg font-medium input-glow resize-none"
-              />
-            </label>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="group relative py-3 px-8 rounded-xl w-fit font-bold text-white overflow-hidden transition-all duration-300 hover:shadow-glow cursor-pointer disabled:opacity-50"
-            >
-              <div className="absolute inset-0 accent-gradient opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10">
-                {loading ? "Sending..." : "Send Message"}
-              </span>
-            </button>
-          </form>
-        </motion.div>
-
-        <motion.div
-          variants={slideIn("right", "tween", 0.2, 1)}
-          className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
-        >
-          <EarthCanvas />
-        </motion.div>
-      </div>
-
-      {/* Toast Notification */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className={`toast toast-${toast.type}`}
-          >
-            <p className="text-sm font-medium">{toast.message}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+const send = ({ name, email, message }) => {
+  if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+    return Promise.reject(new Error("EmailJS keys are missing from .env"));
+  }
+  return emailjs.send(
+    SERVICE_ID,
+    TEMPLATE_ID,
+    {
+      from_name: name,
+      to_name: "Ziya Özgül",
+      from_email: email,
+      to_email: contact.email,
+      message,
+    },
+    PUBLIC_KEY
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+const Contact = () => {
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+
+  const handleChange = ({ target }) =>
+    setForm((current) => ({ ...current, [target.name]: target.value }));
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      await send(form);
+      setForm(EMPTY);
+      setStatus("sent");
+    } catch (error) {
+      console.error(error);
+      setStatus("failed");
+    }
+  };
+
+  const mailto = `mailto:${contact.email}?body=${encodeURIComponent(form.message)}`;
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="bg-accent text-primary [color-scheme:light]"
+    >
+      <div
+        className={`${styles.paddingX} mx-auto grid max-w-[90rem] gap-x-16 gap-y-10 pt-20 lg:grid-cols-2 lg:pt-28`}
+      >
+        <div className="flex flex-col">
+          <h2
+            id="contact-title"
+            className="text-section font-extrabold [font-stretch:75%]"
+          >
+            Let’s talk
+          </h2>
+          <p className="mt-5 max-w-[40ch] text-lg leading-snug">
+            Hiring, or have a project in mind? Write to me here or at{" "}
+            <a href={`mailto:${contact.email}`} className={textLink}>
+              {contact.email}
+            </a>
+            .
+          </p>
+          <ul className="mt-5 flex gap-6 text-lg">
+            {contact.profiles.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-11 items-center ${textLink}`}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <img
+            src="/avatar/ziya.webp"
+            alt=""
+            loading="lazy"
+            className="mt-auto hidden w-[26rem] max-w-full self-center pt-6 lg:block"
+          />
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6 pb-16 lg:pb-28">
+          <label className="block font-bold">
+            Your name
+            <input
+              type="text"
+              name="name"
+              autoComplete="name"
+              required
+              value={form.name}
+              onChange={handleChange}
+              className={field}
+            />
+          </label>
+          <label className="block font-bold">
+            Your email
+            <input
+              type="email"
+              name="email"
+              autoComplete="email"
+              required
+              value={form.email}
+              onChange={handleChange}
+              className={field}
+            />
+          </label>
+          <label className="block font-bold">
+            Message
+            <textarea
+              name="message"
+              rows={6}
+              required
+              value={form.message}
+              onChange={handleChange}
+              className={`${field} resize-y`}
+            />
+          </label>
+          <button
+            type="submit"
+            aria-disabled={status === "sending"}
+            className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 font-semibold text-white-100 transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 aria-disabled:opacity-70"
+          >
+            {status === "sending" ? "Sending…" : "Send message"}
+          </button>
+          <p role="status" className="min-h-[1.75rem] text-lg font-medium">
+            {status === "sent" && "Message sent. I will write back to you soon."}
+            {status === "failed" && (
+              <>
+                Your message was not sent.{" "}
+                <a href={mailto} className={textLink}>
+                  Send it from your email app
+                </a>{" "}
+                instead.
+              </>
+            )}
+          </p>
+        </form>
+      </div>
+      <footer className="bg-primary text-secondary">
+        <p className={`${styles.paddingX} mx-auto max-w-[90rem] py-6`}>
+          © {new Date().getFullYear()} Ziya Özgül
+        </p>
+      </footer>
+    </section>
+  );
+};
+
+export default Contact;

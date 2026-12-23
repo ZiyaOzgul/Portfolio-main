@@ -1,42 +1,20 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  react,
-  eru,
-  node,
-  full,
-  bitesLogo,
-  takosanLogo,
-  upworkLogo,
-  horoscopeLogo,
-  mysql,
-  githubtech,
-  weather,
-  pokemon,
-  commerce,
-  note,
-  planner,
-  todo,
-  poke,
-  forecast,
-  recipe,
-  artvicco,
-  ui,
-  horoscope,
-  nixara,
-  shapely,
-} from "../assets";
+import physioAtlas from "../assets/projects/physio-atlas.webp";
+import physioPart from "../assets/projects/physio-part.webp";
+import physioQuiz from "../assets/projects/physio-quiz.webp";
+import themis from "../assets/projects/themis.webp";
+import nixara from "../assets/projects/nixara.webp";
+import shapely from "../assets/projects/shapely.webp";
+import artvicco from "../assets/projects/artvicco.webp";
+import dashboard from "../assets/projects/dashboard.webp";
+import planner from "../assets/projects/planner.webp";
+import weather from "../assets/projects/weather.webp";
+import pokedexWeb from "../assets/projects/pokedex-web.webp";
+import notes from "../assets/projects/notes.webp";
+import shop from "../assets/projects/shop.webp";
+import forecast from "../assets/projects/forecast.webp";
+import recipes from "../assets/projects/recipes.webp";
+import todo from "../assets/projects/todo.webp";
+import pokedexMobile from "../assets/projects/pokedex-mobile.webp";
 
 export const navLinks = [
   {
@@ -57,519 +35,449 @@ export const navLinks = [
   },
 ];
 
-const services = [
-  {
-    title: "Mobile Developer",
-    icon: creator,
-  },
-  {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "React Developer",
-    icon: mobile,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-];
+const contact = {
+  email: "ziya.d.ozgul@gmail.com",
+  phone: "+90 531 254 3189",
+  profiles: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ziyaozguldeveloper" },
+    { label: "GitHub", href: "https://github.com/ZiyaOzgul" },
+  ],
+};
 
+// Where each one was used is read from the project stacks below, so names must match them.
+// `at` adds places that are not in the project list. `colour` is a key of COLOURS in Tech.jsx.
 const technologies = [
   {
-    name: "HTML 5",
-    icon: html,
+    title: "AI",
+    colour: "marigold",
+    items: [{ name: "Claude" }, { name: "OpenAI" }, { name: "pgvector" }, { name: "MCP" }, { name: "Python" }],
   },
   {
-    name: "CSS 3",
-    icon: css,
+    title: "Mobile",
+    colour: "charcoal",
+    items: [
+      { name: "React Native", at: ["Mars Lounge", "BITES"] },
+      { name: "Expo", at: ["Mars Lounge"] },
+    ],
   },
   {
-    name: "JavaScript",
-    icon: javascript,
-  },
-
-  {
-    name: "React JS",
-    icon: reactjs,
+    title: "3D",
+    colour: "light",
+    items: [{ name: "Three.js" }, { name: "React Three Fiber" }],
   },
   {
-    name: "Redux Toolkit",
-    icon: redux,
+    title: "Web",
+    colour: "slate",
+    items: [
+      { name: "TypeScript", at: ["BITES"] },
+      { name: "Next.js", at: ["Mars Lounge", "Freelance work"] },
+      { name: "React", at: ["Mars Lounge", "Freelance work"] },
+      { name: "Tailwind CSS" },
+      { name: "Redux" },
+    ],
   },
   {
-    name: "Tailwind CSS",
-    icon: tailwind,
+    title: "Desktop",
+    colour: "charcoal",
+    items: [{ name: "Electron", at: ["Mars Lounge"] }],
   },
   {
-    name: "Node JS",
-    icon: nodejs,
+    title: "Data and sign-in",
+    colour: "stone",
+    items: [
+      { name: "Supabase", at: ["Mars Lounge"] },
+      { name: "Convex" },
+      { name: "Clerk" },
+      { name: "MongoDB" },
+      { name: "Firebase", at: ["Freelance work"] },
+    ],
   },
   {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "MySQL",
-    icon: mysql,
-  },
-  {
-    name: "Git",
-    icon: git,
-  },
-  {
-    name: "GitHub",
-    icon: githubtech,
+    title: "Embedded",
+    colour: "charcoal",
+    items: [{ name: "C", at: ["Takosan Automotive"] }],
   },
 ];
 
+const alsoUsed = ["JavaScript", "HTML", "CSS", "Node.js", "MySQL", "Git", "GitHub"];
+
+// The only copy of the work history, newest first. The home page shows `summary` on the front of
+// a card and `bullets` on the back; /cv shows `bullets` and `tags`. `note` marks work that was not a job.
 const experiences = [
   {
-    title: "Student",
-    company_name: "Erciyes University",
-    icon: eru,
-    iconBg: "#383E56",
-    date: "2019",
-    points: [
-      "Begining a student of a engineer and learn lots of things. Coding journey begins here",
+    role: "Mobile and 3D Developer",
+    company: "Physio",
+    note: "personal project",
+    date: "2026",
+    summary: "A 3D anatomy atlas for phones, with quizzes and timed exams.",
+    bullets: [
+      "Built an interactive 3D atlas with more than 3,000 anatomical structures in React Native and Three.js",
+      "Made every structure selectable, with its Latin name and a description",
+      "Added quizzes and timed spot exams on the same 3D models",
+      "Localized the app in English and Turkish",
+    ],
+    tags: ["React Native", "Expo", "TypeScript", "Three.js", "React Three Fiber"],
+  },
+  {
+    role: "Software Developer",
+    company: "Mars Lounge",
+    note: "point-of-sale system for a cafe",
+    date: "2026",
+    summary: "One system on Windows, mobile and web, in daily use at the till.",
+    bullets: [
+      "Built the Windows till app with Electron and React; it keeps working offline and syncs when the connection returns",
+      "Built the mobile app in React Native, with separate admin and waiter roles",
+      "Built the QR menu and waiter screens for the web in Next.js",
+      "Connected all three to one Supabase database with realtime updates",
+    ],
+    tags: ["Electron", "React", "React Native", "Expo", "Next.js", "Supabase"],
+  },
+  {
+    role: "AI Engineer",
+    company: "Themis",
+    note: "personal project",
+    date: "2026",
+    summary: "An AI legal assistant for Turkish lawyers that shows its sources.",
+    bullets: [
+      "Built the retrieval pipeline (RAG) over nine Turkish codes and 4,307 Court of Cassation decisions with pgvector",
+      "Added a citation check that every draft must pass before it is signed",
+      "Turned each case into a tree of steps with calculated legal deadlines",
+      "Put Claude and OpenAI models behind one interface, with every structured answer validated",
+    ],
+    tags: ["Next.js", "TypeScript", "Supabase", "pgvector", "OpenAI", "Claude"],
+  },
+  {
+    role: "AI Engineer",
+    company: "Shapely",
+    note: "personal project",
+    date: "2026",
+    summary: "An AI writing app that rewrites, summarizes and restyles text.",
+    bullets: [
+      "Built the mobile app in React Native around GPT-4o",
+      "Localized it in 5 languages",
+      "Added subscriptions through Adapty",
+      "Built the product website in Next.js",
+    ],
+    tags: ["React Native", "Expo", "Next.js", "TypeScript", "OpenAI"],
+  },
+  {
+    role: "Mobile Application Developer",
+    company: "Nixara",
+    note: "personal project",
+    date: "2024 – Present",
+    summary: "Designed, built and published Nixara on Google Play end to end, from architecture to release.",
+    bullets: [
+      "Designed and published a cross-platform app end-to-end: architecture → implementation → Google Play deployment",
+      "Built scalable folder structure and reusable component-based UI architecture in TypeScript",
+      "Integrated Clerk for secure authentication and account management",
+      "Developed backend workflows and real-time database operations using Convex",
+      "Applied responsive mobile UI patterns with NativeWind (Tailwind CSS for React Native)",
+    ],
+    tags: [
+      "React Native",
+      "TypeScript",
+      "Clerk",
+      "Convex",
+      "NativeWind",
+      "Expo",
+    ],
+    link: "https://play.google.com/store/apps/details?id=com.anonymous.horoscope",
+  },
+  {
+    role: "Mobile Developer",
+    company: "BITES Defence & Aerospace",
+    date: "2023 – 2024",
+    summary: "Built a custom video playback module in React Native for a media-heavy internal app.",
+    bullets: [
+      "Built a custom video playback module from scratch in React Native for a media-heavy internal application",
+      "Implemented media controls, playback state handling, and modular UI components with performance in mind",
+      "Integrated WebView rendering for dynamic embedded content within the mobile app",
+      "Collaborated with cross-functional team on performance-aware mobile component design",
+    ],
+    tags: ["React Native", "TypeScript", "WebView"],
+  },
+  {
+    role: "Embedded Software Engineer",
+    company: "Takosan Automotive",
+    date: "2022 – 2023",
+    summary: "Wrote embedded C for automotive cluster displays, including indicator control and motor driving.",
+    bullets: [
+      "Developed embedded software in C for automotive cluster display systems",
+      "Implemented indicator control logic and motor driving modules",
+      "Performed hardware–software integration testing and debugging",
+    ],
+    tags: ["Embedded C", "Microcontrollers", "Automotive Systems"],
+  },
+  {
+    role: "Freelance Web Developer",
+    company: "Independent",
+    date: "2021 – 2022",
+    summary: "Developed React and Next.js web apps for multiple clients, with MongoDB and Firebase behind them.",
+    bullets: [
+      "Developed web applications for multiple clients using React and Next.js",
+      "Built modern, responsive UIs with Tailwind CSS including animations and interactive elements",
+      "Integrated MongoDB and Firebase for data management and backend services",
+    ],
+    tags: [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "MongoDB",
+      "Firebase",
     ],
   },
   {
-    title: "Front-End Developer",
-    company_name: "Front-End Journey",
-    icon: react,
-    iconBg: "#E6DEDD",
-    date: "Jan 2022 - Jan 2023",
-    points: [
-      "After  2 years of pandemic sleep, i started to web development journey.",
-      "First learned basics of HTML, CSS and JavaScript ",
-      "Then working on a freamework time is come. I choose ReactJs and start working on it",
-      "Finally i learn ReactJs, Redux and TailwindCss. Now working on NextJS",
+    role: "Web Development Intern",
+    company: "Kaftek Mühendislik Ltd.",
+    date: "2021",
+    summary: "Worked on Next.js projects and delivered the company's current website.",
+    bullets: [
+      "Contributed to web projects using Next.js, Tailwind CSS, and MongoDB",
+      "Developed and delivered the company's current live website",
     ],
-  },
-  {
-    title: "Back-End Developer",
-    company_name: "Back-End Journey",
-    icon: node,
-    iconBg: "#383E56",
-    date: "Nov 2022 - May 2023",
-    points: [
-      "When i learn basics of JavaScript i start working on NodeJs.",
-      "Then i started work on  front and back-end development simultaneously.",
-      "While working learned MongoDb and Mysql for Data Base management.",
-      "Finally i can make web api's for my Front-end works.",
-    ],
-  },
-  {
-    title: "Full Stack Developer",
-    company_name: "As a junior",
-    icon: full,
-    iconBg: "#E6DEDD",
-    date: "Jan 2023 - Present",
-    points: [
-      "I know im still beginning of the road. And i wil improve my skills",
-      "I want to collaborate with other developers to create high-quality products.",
-    ],
-  },
-  {
-    title: "React Native Developer",
-    company_name: "Front-End Journey",
-    icon: react,
-    iconBg: "#E6DEDD",
-    date: "Present",
-    points: [
-      "After I learn React for front-end and Node.js for back-end development i practice lots of self projects. ",
-      " After them i start working on React Native for mobile development.",
-      "Currently building basic projects on mobile. Mostly web projects i buileded.",
-    ],
-  },
-  {
-    title: "Engineer",
-    company_name: "Erciyes University",
-    icon: eru,
-    iconBg: "#383E56",
-    date: "2024",
-    points: ["Graduated as an Engineer from Erciyes University"],
-  },
-  {
-    title: "Web Developer",
-    company_name: "Kaftek Mühendislik",
-    icon: node,
-    iconBg: "#333834",
-    date: "",
-    points: [
-      "Web Development Intern at Kaftek, working with Next.js, Tailwind CSS, and MongoDB on web development projects.",
-      "Developed their current website.",
-      "Tech Stack: React, Next.js, Tailwind, MongoDB, Firebase",
-    ],
-  },
-  {
-    title: "Freelance Web Developer",
-    company_name: "Freelance",
-    icon: upworkLogo,
-    iconBg: "#333834",
-    date: "",
-    points: [
-      "Worked as a Freelance Web Developer on various web projects.",
-      "Developed web applications using React and Next.js with modern and responsive user interfaces.",
-      "Implemented animations and interactive UI elements.",
-      "Designed and integrated MongoDB for data management.",
-      "Delivered custom solutions based on client requirements.",
-    ],
-  },
-  {
-    title: "Embedded Software Engineer",
-    company_name: "Takosan Automotive",
-    icon: takosanLogo,
-    iconBg: "#333834",
-    date: "",
-    points: [
-      "Developed embedded software applications in C for automotive display systems.",
-      "Implemented indicator control logic and motor driving modules.",
-      "Worked with microcontrollers and low-level peripheral communication.",
-      "Performed hardware–software integration testing and debugging.",
-      "Contributed to improving stability and maintainability of embedded code.",
-    ],
-  },
-  {
-    title: "Mobile Developer",
-    company_name: "BITES Defence & Aerospace",
-    icon: bitesLogo,
-    iconBg: "#333834",
-    date: "",
-    points: [
-      "Built a custom video playback module from scratch in React Native.",
-      "Implemented media controls, playback handling, and modular UI components.",
-      "Integrated WebView rendering for dynamic embedded content.",
-      "Improved understanding of performance-aware mobile component design.",
-    ],
-  },
-  {
-    title: "Mobile Application Developer",
-    company_name: "Horoscope App (Production)",
-    icon: horoscopeLogo,
-    iconBg: "#333834",
-    date: "",
-    points: [
-      "Developed and published a cross-platform mobile application using React Native + TypeScript.",
-      "Designed scalable folder structure and reusable component-based UI architecture.",
-      "Implemented secure authentication and account management with Clerk.",
-      "Built backend workflows and database operations using Convex.",
-      "Delivered full development lifecycle: architecture → implementation → deployment.",
-      "Published on Google Play Store.",
-    ],
+    tags: ["Next.js", "Tailwind CSS", "MongoDB", "Firebase"],
   },
 ];
 
-const projects = [
+const education = [
   {
-    name: "Shapely",
+    title: "B.Sc. Computer Engineering",
+    place: "Erciyes University",
+    date: "2019 – 2024",
+  },
+  {
+    title: "Android App Developer (AAD)",
+    place: "Mobile Development Certificate",
+    date: "Certified",
+  },
+];
+
+// The CV's full skill list; the home page shows `technologies` instead.
+const skills = [
+  {
+    title: "AI",
+    items: ["Claude", "OpenAI", "RAG", "MCP", "pgvector", "Structured outputs"],
+  },
+  { title: "Mobile", items: ["React Native", "Expo", "NativeWind", "Flutter"] },
+  {
+    title: "Web",
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux Toolkit", "REST API"],
+  },
+  {
+    title: "3D and desktop",
+    items: ["Three.js", "React Three Fiber", "Electron"],
+  },
+  {
+    title: "Backend",
+    items: ["Supabase", "Convex", "Clerk", "Firebase", "MongoDB"],
+  },
+  {
+    title: "Tools",
+    items: ["Git", "GitHub", "Postman", "Cypress", "VS Code", "Agile"],
+  },
+];
+
+// Shown large; PANELS in Works.jsx says which get the full width.
+// Give phone captures as `screens` (the middle one leads), a single web page as `image`, or numbers as `chart`.
+// `links` is optional: leave it out rather than point at a private repository.
+const featuredProjects = [
+  {
+    name: "Physio",
+    kind: "Mobile app",
     description:
-      "AI-powered text transformation app. Rewrites, summarizes, and stylizes any text using GPT-4o. Supports 5 languages with a fully localized UI and freemium subscription model via Adapty.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "TailwindCss",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Expo",
-        color: "pink-text-gradient",
-      },
+      "A 3D anatomy atlas with more than 3,000 structures. Rotate the body, peel it back layer by layer and tap any part to learn about it, then practise with quizzes and timed spot exams. In English and Turkish.",
+    details: [
+      "More than 3,000 structures, each one selectable, with its Latin name and a description",
+      "The body peels back layer by layer, from muscle to skeleton",
+      "Quizzes and timed spot exams run on the same 3D models",
     ],
-    image: shapely,
-    source_code_link: "https://github.com/ZiyaOzgul/Shapely",
+    stack: ["React Native", "Expo", "TypeScript", "Three.js", "React Three Fiber"],
+    screens: [
+      { image: physioPart, alt: "Tapped chest muscle with its Latin name and description" },
+      { image: physioAtlas, alt: "3D atlas showing the skeleton and muscle layers" },
+      { image: physioQuiz, alt: "Quiz question about a highlighted skull bone" },
+    ],
+    // Required by the licences of the anatomy models visible in the captures.
+    credit:
+      "3D models: BodyParts3D © DBCLS (CC BY-SA 2.1 JP), Z-Anatomy (CC BY-SA 4.0)",
+  },
+  {
+    name: "Themis",
+    kind: "AI web app",
+    description:
+      "Legal assistant for Turkish lawyers. It maps each case into steps and deadlines, and checks every citation in a draft against statutes and court decisions before it is signed.",
+    details: [
+      "Searches nine Turkish codes and 4,307 Court of Cassation decisions",
+      "Turns a case into a tree of steps with calculated legal deadlines",
+      "A draft cannot be signed until every citation in it has been checked",
+      "Claude and OpenAI models sit behind one interface",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "pgvector", "OpenAI", "Claude"],
+    image: themis,
+    alt: "Themis home page with an example case tree",
   },
   {
     name: "Nixara",
+    kind: "Mobile app",
     description:
-      "AI-powered astrology and horoscope app. Features natal chart analysis, palm reading, and personalized daily insights powered by Claude AI. Built with React Native and Expo.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Tailwindcss",
-        color: "green-text-gradient",
-      },
-      {
-        name: "",
-        color: "pink-text-gradient",
-      },
+      "AI-powered astrology app with natal charts, palm reading and personalized daily insights, powered by Claude AI. Published on Google Play.",
+    details: [
+      "Claude writes the natal chart, palm and daily readings",
+      "Accounts and sign-in run on Clerk, live data on Convex",
+      "Designed, built and released by me, from architecture to Google Play",
     ],
+    stack: ["React Native", "Expo", "TypeScript", "Clerk", "Convex", "Claude"],
     image: nixara,
-    source_code_link: "https://github.com/ZiyaOzgul",
-  },
-  {
-    name: "Artvicco E-Commerce",
-    description:
-      "E commerce website for Artvicco products.Frontend and Backend development. Build with NextJs, TypeScript and MongoDB.",
-    tags: [
+    alt: "Nixara website with a grid of zodiac signs",
+    links: [
       {
-        name: "NextJs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "TypeScript",
-        color: "green-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "pink-text-gradient",
+        label: "Get it on Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.anonymous.horoscope",
       },
     ],
+  },
+  {
+    name: "Turkish Legal RAG",
+    kind: "MCP server",
+    description:
+      "Lets AI assistants such as Claude Code search Turkish statutes and court decisions. It runs on local models, refuses questions its sources cannot answer, and comes with its own benchmark.",
+    details: [
+      "Combines keyword and vector search, then a second model reorders the results",
+      "Refused 96% of 25 trap questions about laws outside its sources",
+      "Checks the citations in an answer against the passages it found",
+      "Reordering takes 1.3 seconds per search on a CPU, against 6 ms without",
+    ],
+    stack: ["TypeScript", "Python", "MCP"],
+    // Recall@1 per mode, from benchmarks/latest_results.json in the repository
+    chart: {
+      title: "Right source ranked first",
+      note: "75 questions, 654 passages",
+      bars: [
+        { label: "Vector search", value: 26.7 },
+        { label: "Keyword search", value: 48 },
+        { label: "Both combined", value: 62.7 },
+        { label: "With reordering", value: 68 },
+      ],
+    },
+    links: [
+      { label: "View code", href: "https://github.com/ZiyaOzgul/rag-mcp-project" },
+    ],
+  },
+  {
+    name: "Shapely",
+    kind: "Mobile app and website",
+    description:
+      "Rewrites, summarizes and restyles any text with GPT-4o. Fully localized in 5 languages, with subscriptions through Adapty.",
+    details: [
+      "GPT-4o rewrites a text for the platform it is meant for",
+      "Works in 5 languages",
+      "Subscriptions are handled by Adapty",
+      "The product website is built separately in Next.js",
+    ],
+    stack: ["React Native", "Expo", "Next.js", "TypeScript", "Tailwind CSS", "OpenAI"],
+    image: shapely,
+    alt: "Shapely website: Transform your words into platform-ready content",
+    links: [
+      { label: "View code", href: "https://github.com/ZiyaOzgul/Shapely" },
+    ],
+  },
+  {
+    name: "Artvicco",
+    kind: "E-commerce website",
+    description:
+      "Online store for Artvicco's wall art. I built both the front end and the back end.",
+    details: [
+      "Front end in Next.js and TypeScript",
+      "Back end on MongoDB",
+      "Both sides built by me",
+    ],
+    stack: ["Next.js", "TypeScript", "MongoDB"],
     image: artvicco,
-    source_code_link: "https://github.com/ZiyaOzgul/Artvicoo",
-  },
-  {
-    name: "Admin Dashboard",
-    description:
-      "Admin Dashboard project.Frontend and Backend development. Build with NextJs, TypeScript and MongoDB.",
-    tags: [
-      {
-        name: "NextJs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "TypeScript",
-        color: "green-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: ui,
-    source_code_link: "https://github.com/ZiyaOzgul/ui-project",
-  },
-
-  {
-    name: "Weather Forecast",
-    description:
-      "Weather Forecast application current, daily and weekly forecast of your city. Build with ReactJs and OpenWeatherApi.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "OpenWeatherApi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: weather,
-    source_code_link: "https://github.com/ZiyaOzgul/React-Weather-App",
-  },
-  {
-    name: "Pokedex",
-    description:
-      "Pokedex application for pokemon info and stats. Build with ReactJs, Redux and PokedexApi",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "pokedexApi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "orange-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: pokemon,
-    source_code_link: "https://github.com/ZiyaOzgul/Pokedex-App",
-  },
-  {
-    name: "E-Commerce website",
-    description: "A basic E-Commerce site template. Build with ReactJs",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: commerce,
-    source_code_link: "https://github.com/ZiyaOzgul/E-Commerce-Template",
-  },
-  {
-    name: "Notes App",
-    description:
-      "Basic Note Application. Build with ReactJs,Redux and Tailwindcss",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: note,
-    source_code_link: "https://github.com/ZiyaOzgul/Note-app-MongoDb",
-  },
-  {
-    name: "Daily Planner",
-    description:
-      "Daily Planner Application. Build with ReactJs,Redux and Tailwindcss",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: planner,
-    source_code_link: "https://github.com/ZiyaOzgul/Bitirme",
+    alt: "Artvicco store home page with metal wall art",
   },
 ];
 
-export const MobileProjects = [
+const moreProjects = [
   {
-    name: "Horoscope App",
-    description:
-      "Mobile Horoscope Application with daily readings, compatibility checks and personalized insights. Built with React Native, Clerk, Convex and Redux.",
-    tags: [
+    title: "Web",
+    items: [
       {
-        name: "react native",
-        color: "blue-text-gradient",
+        name: "Admin Dashboard",
+        stack: "Next.js, TypeScript, MongoDB",
+        image: dashboard,
+        href: "https://github.com/ZiyaOzgul/ui-project",
       },
       {
-        name: "clerk",
-        color: "green-text-gradient",
+        name: "Daily Planner",
+        stack: "React, Redux, Tailwind CSS",
+        image: planner,
+        href: "https://github.com/ZiyaOzgul/Bitirme",
       },
       {
-        name: "convex",
-        color: "orange-text-gradient",
+        name: "Weather Forecast",
+        stack: "React, Tailwind CSS, OpenWeather API",
+        image: weather,
+        href: "https://github.com/ZiyaOzgul/React-Weather-App",
       },
       {
-        name: "redux",
-        color: "pink-text-gradient",
+        name: "Pokedex",
+        stack: "React, Redux, Tailwind CSS",
+        image: pokedexWeb,
+        href: "https://github.com/ZiyaOzgul/Pokedex-App",
+      },
+      {
+        name: "Notes",
+        stack: "React, Redux, Tailwind CSS",
+        image: notes,
+        href: "https://github.com/ZiyaOzgul/Note-app-MongoDb",
+      },
+      {
+        name: "E-commerce template",
+        stack: "React, Tailwind CSS",
+        image: shop,
+        href: "https://github.com/ZiyaOzgul/E-Commerce-Template",
       },
     ],
-    image: horoscope,
-    source_code_link: "https://github.com/ZiyaOzgul",
   },
   {
-    name: "Forecast Application",
-    description:
-      "Mobile Forecast Application. Build with React Native,Redux and Tailwindcss",
-    tags: [
+    title: "Mobile",
+    phone: true,
+    items: [
       {
-        name: "react native",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
+        name: "Forecast",
+        stack: "React Native, Redux, Tailwind CSS",
+        image: forecast,
+        href: "https://github.com/ZiyaOzgul/Native-Weather-App",
       },
       {
-        name: "redux",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: forecast,
-    source_code_link: "https://github.com/ZiyaOzgul/Native-Weather-App",
-  },
-  {
-    name: "Recipe Application",
-    description:
-      "Mobile Recipe Book Application. Build with React Native,Redux and Tailwindcss",
-    tags: [
-      {
-        name: "react native",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
+        name: "Recipe Book",
+        stack: "React Native, Redux, Tailwind CSS",
+        image: recipes,
+        href: "https://github.com/ZiyaOzgul/Native-Recipe-App",
       },
       {
-        name: "redux",
-        color: "orange-text-gradient",
+        name: "To-do",
+        stack: "React Native, Redux, Tailwind CSS",
+        image: todo,
+        href: "https://github.com/ZiyaOzgul/Native-TodoApp-With-Redux",
+      },
+      {
+        name: "Pokedex",
+        stack: "React Native, Redux, Tailwind CSS",
+        image: pokedexMobile,
+        href: "https://github.com/ZiyaOzgul/Native-Pokedex-App",
       },
     ],
-    image: recipe,
-    source_code_link: "https://github.com/ZiyaOzgul/Native-Recipe-App",
-  },
-  {
-    name: "ToDo Application",
-    description:
-      "Mobile ToDo Application. Build with React Native,Redux and Tailwindcss",
-    tags: [
-      {
-        name: "react native",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: todo,
-    source_code_link: "https://github.com/ZiyaOzgul/Native-TodoApp-With-Redux",
-  },
-  {
-    name: "Pokedex Application",
-    description:
-      "Mobile Pokedex Application. Build with React Native,Redux and Tailwindcss",
-    tags: [
-      {
-        name: "react native",
-        color: "blue-text-gradient",
-      },
-
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: poke,
-    source_code_link: "https://github.com/ZiyaOzgul/Native-Pokedex-App",
   },
 ];
-export { services, technologies, experiences, projects };
+
+export {
+  contact,
+  technologies,
+  alsoUsed,
+  experiences,
+  education,
+  skills,
+  featuredProjects,
+  moreProjects,
+};

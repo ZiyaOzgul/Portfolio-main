@@ -1,96 +1,48 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+import { AvatarCanvas } from "./canvas";
 
-const roles = [
-  "Full Stack Developer",
-  "Mobile Developer",
-  "React Developer",
-  "Node.js Developer",
-];
+const button =
+  "inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border-2 px-3 lg:px-5 font-semibold transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0";
 
-const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    let timeout;
-
-    if (!isDeleting) {
-      if (displayText.length < currentRole.length) {
-        timeout = setTimeout(() => {
-          setDisplayText(currentRole.slice(0, displayText.length + 1));
-        }, 80);
-      } else {
-        timeout = setTimeout(() => setIsDeleting(true), 2000);
-      }
-    } else {
-      if (displayText.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayText(currentRole.slice(0, displayText.length - 1));
-        }, 40);
-      } else {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-      }
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
-
-  return (
-    <section className={`relative w-full h-screen mx-auto`}>
-      <div
-        className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
-      >
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-accent animate-glow-pulse" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
-        </div>
-
-        <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className="text-gradient">Ziya</span>
-          </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I develop interfaces, mobile applications{" "}
-            <br className="sm:block hidden" />
-            web servers and web applications
-          </p>
-          <div className="mt-4 flex items-center gap-2">
-            <div className="h-px w-8 bg-accent/50" />
-            <p className="text-base font-medium text-secondary">
-              <span className="text-accent">{displayText}</span>
-              <span className="typing-cursor" />
-            </p>
-          </div>
-        </div>
+// --name is the stacked name's size; the character takes the height it leaves, minus a small overlap.
+// Below lg the text sits in a charcoal band under the character; from lg it stands on the backdrop beside him.
+const Hero = () => (
+  <section className="relative flex h-[100svh] [--name:min(27vw,15svh)] min-h-[620px] flex-col overflow-hidden bg-accent text-primary">
+    <div className="relative min-h-0 flex-1 bg-backdrop">
+      <h1 className="absolute inset-x-0 top-[4.5rem] text-center text-name font-extrabold [font-stretch:75%] lg:top-[17svh] lg:flex lg:justify-between lg:px-[3vw] lg:text-name-wide">
+        <span className="block motion-safe:animate-step-left">Ziya</span>{" "}
+        <span className="block motion-safe:animate-step-right">Özgül</span>
+      </h1>
+      <div className="absolute bottom-0 left-1/2 aspect-square h-[min(calc(100%-4.5rem-1.58*var(--name)),112vw)] -translate-x-1/2 lg:h-[min(84svh,58vw)]">
+        <AvatarCanvas />
       </div>
+    </div>
 
-      <ComputersCanvas />
-
-      <div className="absolute xs:bottom-10 bottom-20 w-full flex items-center justify-center">
-        <a href="#about">
-          <div className="w-9 h-16 rounded-3xl border-2 border-accent/40 flex items-start justify-center p-2 hover:border-accent/80 transition-colors duration-300">
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="w-3 h-3 rounded-full bg-accent mb-1"
-            />
-          </div>
+    <div
+      className={`${styles.paddingX} bg-primary pb-6 pt-5 text-white-100 lg:contents lg:text-primary`}
+    >
+      <div className="lg:absolute lg:bottom-16 lg:left-16 lg:w-[min(20rem,22vw)]">
+        <p className="text-xl font-bold leading-tight">
+          AI engineer
+        </p>
+        <p className="mt-1.5">
+          I build AI-native apps for phones and the web.
+        </p>
+      </div>
+      <div className="mt-4 flex gap-3 lg:absolute lg:bottom-16 lg:right-16 lg:mt-0 lg:flex-col">
+        <a
+          href="#work"
+          className={`${button} border-accent bg-accent text-primary lg:border-primary lg:bg-primary lg:text-white-100`}
+        >
+          See my work
         </a>
+        <Link to="/cv" className={`${button} border-current`}>
+          Read my CV
+        </Link>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;
