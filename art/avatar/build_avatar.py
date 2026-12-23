@@ -1369,7 +1369,7 @@ if args.poster:
     scene.render.film_transparent = True
     scene.render.image_settings.color_mode = "RGBA"
     cam.location = (0, -9.5, -0.65)
-    cam.rotation_euler = (math.pi / 2, 0, 0)
+    cam.rotation_euler = (-cam.location).to_track_quat("-Z", "Y").to_euler()  # fiber's default camera looks at the origin
     scene.render.filepath = args.poster
     bpy.ops.render.render(write_still=True)
 

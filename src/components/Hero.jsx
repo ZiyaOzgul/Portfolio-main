@@ -5,7 +5,7 @@ import { AvatarCanvas } from "./canvas";
 const button =
   "inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border-2 px-3 lg:px-5 font-semibold transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0";
 
-// --name is the stacked name's size; the character takes the height it leaves, minus a small overlap.
+// --name is the stacked name's size; the character takes the height it leaves (the top sixth of the scene is empty).
 // Below lg the text sits in a charcoal band under the character; from lg it stands on the backdrop beside him.
 const Hero = () => (
   <section className="relative flex h-[100svh] [--name:min(27vw,15svh)] min-h-[620px] flex-col overflow-hidden bg-accent text-primary">
@@ -14,7 +14,7 @@ const Hero = () => (
         <span className="block motion-safe:animate-step-left">Ziya</span>{" "}
         <span className="block motion-safe:animate-step-right">Özgül</span>
       </h1>
-      <div className="absolute bottom-0 left-1/2 aspect-square h-[min(calc(100%-4.5rem-1.58*var(--name)),112vw)] -translate-x-1/2 lg:h-[min(84svh,58vw)]">
+      <div className="absolute bottom-0 left-1/2 aspect-square h-[min(calc(1.19*(100%-4.5rem-1.58*var(--name))),112vw)] -translate-x-1/2 lg:h-[min(84svh,58vw)]">
         <AvatarCanvas />
       </div>
     </div>
