@@ -39,15 +39,15 @@ const COLOURS = {
 
 // The pictures lie like loose photos at the bottom edge; picking the card up lifts and spreads them
 const FAN = {
-  1: ["translate-y-5 -rotate-3 group-hover:translate-y-0 group-hover:rotate-0"],
+  1: ["translate-y-5 -rotate-3 lit:translate-y-0 lit:rotate-0"],
   2: [
-    "translate-y-6 -rotate-3 group-hover:translate-y-1 group-hover:-translate-x-2 group-hover:-rotate-[8deg]",
-    "translate-y-4 rotate-3 group-hover:-translate-y-1 group-hover:translate-x-2 group-hover:rotate-6",
+    "translate-y-6 -rotate-3 lit:translate-y-1 lit:-translate-x-2 lit:-rotate-[8deg]",
+    "translate-y-4 rotate-3 lit:-translate-y-1 lit:translate-x-2 lit:rotate-6",
   ],
   3: [
-    "translate-y-6 -rotate-6 group-hover:translate-y-2 group-hover:-translate-x-3 group-hover:-rotate-12",
-    "z-10 translate-y-3 group-hover:-translate-y-2",
-    "translate-y-6 rotate-6 group-hover:translate-y-2 group-hover:translate-x-3 group-hover:rotate-12",
+    "translate-y-6 -rotate-6 lit:translate-y-2 lit:-translate-x-3 lit:-rotate-12",
+    "z-10 translate-y-3 lit:-translate-y-2",
+    "translate-y-6 rotate-6 lit:translate-y-2 lit:translate-x-3 lit:rotate-12",
   ],
 };
 
@@ -58,7 +58,6 @@ const ToolCard = ({ item, group, colour }) => {
     <TiltCard
       as="li"
       max={9}
-      className="group"
       bodyClassName={`flex min-h-[15rem] flex-col overflow-hidden rounded-3xl p-5 sm:min-h-[20rem] sm:p-6 ${COLOURS[colour]}`}
     >
       <p className="text-sm font-semibold">{group}</p>

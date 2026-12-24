@@ -1,3 +1,5 @@
+import plugin from "tailwindcss/plugin";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{js,jsx}"],
@@ -46,5 +48,11 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      // Inside a TiltCard: `near` = in the middle of a touch screen, `lit` = that, or under the mouse
+      addVariant("near", ".tilt[data-near] &");
+      addVariant("lit", ["@media (hover: hover) { .tilt:hover & }", ".tilt[data-near] &"]);
+    }),
+  ],
 };

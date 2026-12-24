@@ -69,6 +69,32 @@ html {
   transition-timing-function: ease-out;
 }
 
+/* Touch screens: useScrollTilt.js moves the card with the page, so nothing may lag behind */
+.tilt[data-scroll] {
+  --max: var(--scroll-max) !important;
+}
+
+.tilt[data-scroll] > .tilt-body,
+.tilt[data-scroll] .tilt-float,
+.tilt[data-scroll] .tilt-light {
+  transition: none;
+}
+
+.tilt[data-scroll] > .tilt-body {
+  will-change: transform;
+}
+
+/* A card that can be turned over shows its edge once, as a hint */
+.tilt[data-peek] .flip[data-open="false"] {
+  animation: peek 1.1s 0.15s ease-in-out;
+}
+
+@keyframes peek {
+  45% {
+    transform: rotateY(28deg);
+  }
+}
+
 /* Something lying above the card: it slides a little further than the card itself */
 .tilt-float {
   transform: translate(calc(var(--px) * var(--depth)), calc(var(--py) * var(--depth)));

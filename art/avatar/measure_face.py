@@ -168,6 +168,9 @@ skin = skin * (1 - lash) + TONE * [0.93, 0.88, 0.86] * lash
 for sx in (-1, 1):  # nostrils: soft and small instead of the photo's cast shadow
     hole = 0.75 * np.exp(-((xs - sx * 0.072) / 0.034) ** 4 - ((zs - BASE - 0.012 + 0.12 * (ax - 0.072)) / 0.017) ** 4)[..., None]
     skin = skin * (1 - hole) + np.array([0.30, 0.16, 0.13]) * hole
+# The photo has a white reflection on the upper lip
+pale = np.exp(-(xs / 0.085) ** 4 - ((zs + 0.622) / 0.030) ** 4)[..., None] * 0.9
+skin = skin * (1 - pale) + np.array([0.83, 0.58, 0.51]) * pale
 rosy = gaussian_filter(lips, 3)[..., None]
 skin = skin * (1 - 0.35 * rosy) + np.array([0.76, 0.46, 0.42]) * 0.35 * rosy
 
@@ -192,95 +195,33 @@ plain = plain + grain
 d3 = gaussian_filter(dens, 4)[..., None]
 plain = plain * (1 - 0.75 * d3) + stub * 0.75 * d3
 tex = skin * keep[..., None] + plain * (1 - keep[..., None])
+# The beard is modelled, so the photo's own beard goes: a printed one looks like a mask. Only shaved-looking skin stays
+shaved = gaussian_filter((dens * 1.8).clip(0, 1) * (1 - lips), 5)[..., None]
+tex = tex * (1 - shaved) + (np.tile(TONE, (H, W, 1)) * [0.86, 0.80, 0.79] + grain) * shaved
 # Stubble under the sideburns, which the front photo hardly shows
 burn = 0.0 * ramp(0.645, 0.715, ax) * ramp(-1.0, -0.80, zs) * ramp(0.60, 0.45, zs) * (0.9 + 5 * grain[..., 0])
 tex = tex * (1 - burn[..., None]) + stub * burn[..., None]
 
 # ---------- hair detail ----------
-# The final texture has twice the resolution. Brow and beard hairs are drawn into it one by one, so they stay
-# smooth at any size; the modelled hairs on top only add depth and outline.
-K, SS = 2, 2  # resolution of the texture and of the drawing
+# All hairs are modelled. The texture only holds what lies below them: a soft shade, and the pores of a shaved beard
 TOP, LOW = 1.02, -1.40  # part of the area that is saved
 r0, r1 = round((Z1 - TOP) / (Z1 - Z0) * H), round((Z1 - LOW) / (Z1 - Z0) * H)
 Z_TOP, Z_LOW = Z1 - r0 / H * (Z1 - Z0), Z1 - r1 / H * (Z1 - Z0)
-size = ((r1 - r0) * K, W * K)
 
 
-def enlarge(m):
-    return np.asarray(Image.fromarray(m[r0:r1].astype(np.float32)).resize(size[::-1], Image.BICUBIC))
-
-
-big = np.stack([enlarge(tex[..., k]) for k in range(3)], -1)
-px_unit = W * K * SS / (X1 - X0)
-ink = Image.new("RGB", (size[1] * SS, size[0] * SS))
-cover = Image.new("L", ink.size)
-pen, pen_a = ImageDraw.Draw(ink), ImageDraw.Draw(cover)
-rnd = np.random.default_rng(21)
-
-
-def stroke(x, z, dx, dz, length, width, bend):
-    """One curved, tapered hair."""
-    n = np.hypot(dx, dz) + 1e-9
-    dx, dz = dx / n, dz / n
-    t = np.linspace(0, 1, 7)
-    qx = x + length * (dx * t - dz * bend * t * t)
-    qz = z + length * (dz * t + dx * bend * t * t)
-    sx, sy = (qx - X0) * px_unit, (Z_TOP - qz) * px_unit
-    shade = rnd.choice([20, 30, 42, 66], p=[0.35, 0.35, 0.22, 0.08])
-    col = (int(shade * 1.08), int(shade * 0.94), int(shade * 0.90))
-    for i in range(6):
-        w = max(1, round(width * px_unit * (1 - 0.75 * t[i] ** 1.5)))
-        seg = [(sx[i], sy[i]), (sx[i + 1], sy[i + 1])]
-        pen.line(seg, fill=col, width=w)
-        pen_a.line(seg, fill=235, width=w)
-
-
-def at(m, x, z):
-    i = np.clip(((Z1 - z) / (Z1 - Z0) * (H - 1)).round().astype(int), 0, H - 1)
-    return m[i, np.clip(((x - X0) / (X1 - X0) * (W - 1)).round().astype(int), 0, W - 1)]
-
-
-rx, rz = rnd.uniform(-0.76, 0.76, 60000), rnd.uniform(-1.30, -0.38, 60000)
-take = rnd.random(60000) < 0.50 * at(dens, rx, rz) ** 0.9 * ramp(0.68, 0.58, np.abs(rx))
-for x, z in zip(rx[take], rz[take]):
-    s_, a_ = np.sign(x), abs(x)
-    if z > -0.72 and a_ < 0.38:  # moustache combs outwards
-        d_, length = (s_ * (0.45 + 1.8 * a_), -0.75), 0.070
-    elif z > -0.92 and a_ > 0.45:
-        d_, length = (-s_ * 0.10, -1.0), 0.045
-    else:
-        d_, length = (-x * 0.7, -1.0), 0.065
-    stroke(x, z, d_[0] + rnd.normal(0, 0.22), d_[1] + rnd.normal(0, 0.10), length * rnd.uniform(0.6, 1.25), rnd.uniform(0.0022, 0.0036),
-           rnd.normal(0, 0.30))
-b_ = P[BROW_R][:, [0, 2]] * [-1, 1]
-bx0, bx1 = b_[:, 0].min(), b_[:, 0].max()
-brow_core = (gaussian_filter(both(inside(BROW_R, 0.004)), 6) > 0.5).astype(np.float32)
-bx, bz = rnd.uniform(bx0 - 0.02, bx1 + 0.03, 9000), rnd.uniform(b_[:, 1].min() - 0.02, b_[:, 1].max() + 0.02, 9000)
-bs = np.where(rnd.random(9000) < 0.5, -1, 1)
-t_ = ((bx - bx0) / (bx1 - bx0)).clip(0, 1)
-take = (at(brow_core, bs * bx, bz) > 0.5) & (rnd.random(9000) < 0.55 * np.minimum(0.30 + 3 * t_, 0.25 + 2.5 * (1 - t_)).clip(0, 1))
-for x, z, s_, t in zip(bx[take], bz[take], bs[take], t_[take]):  # upright at the nose, lying down at the temple
-    stroke(s_ * x, z, s_ * (0.55 + 0.6 * t), 1.0 * (1 - t) ** 2 - 0.50 * t + rnd.normal(0, 0.13), rnd.uniform(0.040, 0.075),
-           rnd.uniform(0.0022, 0.0034), -s_ * rnd.uniform(0.0, 0.35))
-# Hairline: roots that grow up into the hair, so it does not start as a hard edge
 def hairline(a):
     return np.interp(a, [0, 0.25, 0.45, 0.60, 0.68, 0.76], [0.70, 0.69, 0.63, 0.46, 0.24, 0.05])
 
 
-hx = rnd.uniform(-0.76, 0.76, 9000)
-hz = hairline(np.abs(hx)) + rnd.uniform(-0.05, 0.28, 9000)
-take = rnd.random(9000) < ramp(-0.06, 0.05, hz - hairline(np.abs(hx)))
-for x, z in zip(hx[take], hz[take]):
-    stroke(x, z, 0.5 * x + rnd.normal(0, 0.25), 1.0, rnd.uniform(0.05, 0.10), rnd.uniform(0.0022, 0.0034), rnd.normal(0, 0.3))
-ink = np.asarray(ink.resize(size[::-1], Image.BOX), np.float32) / 255
-cover = np.asarray(cover.resize(size[::-1], Image.BOX), np.float32) / 255
-ink = ink / np.maximum(cover, 1e-3)[..., None] * (235 / 255)  # colour was averaged with the empty ground
-cover = (cover * (1 - enlarge(gaussian_filter(lips, 1.5)))).clip(0, 1)[..., None]
-# A soft dark ground below the hairs closes the gaps between them
+rnd = np.random.default_rng(21)
+brow_core = (gaussian_filter(both(inside(BROW_R, 0.004)), 6) > 0.5).astype(np.float32)
+pores = np.zeros((H, W))
+pores[rnd.integers(0, H, 30000), rnd.integers(0, W, 30000)] = 1
+pores = (gaussian_filter(pores, 0.9) * 4.5).clip(0, 1) * dens ** 0.7 * 0.45
 scalp = 0.85 * ramp(-0.05, 0.12, zs - hairline(ax))
-ground = enlarge(gaussian_filter(np.maximum(np.maximum(0.55 * dens ** 1.3, scalp), 0.42 * gaussian_filter(brow_core, 7)) * (1 - lips), 2)).clip(0, 1)[..., None]
-big = big * (1 - ground) + np.array([0.17, 0.125, 0.11]) * ground
-big = big * (1 - cover) + ink.clip(0, 1) * cover
+ground = np.maximum(np.maximum(0.34 * dens ** 1.5, scalp), 0.36 * gaussian_filter(brow_core, 5))
+ground = (np.maximum(gaussian_filter(ground, 3), pores) * (1 - gaussian_filter(lips, 1.5))).clip(0, 1)[..., None]
+big = (tex * (1 - ground) + np.array([0.17, 0.125, 0.11]) * ground)[r0:r1]
 Image.fromarray((big.clip(0, 1) * 255).astype(np.uint8)).save(out + "/skin.png")
 np.savez_compressed(out + "/face.npz", P=P.astype(np.float32), area=(X0, X1, Z0, Z1), saved=(Z_LOW, Z_TOP), beard=(dens[::4, ::4] * 255).astype(np.uint8),
                     oval=OVAL, eye=EYE_R, brow=BROW_R, lips=LIPS)
